@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fees Collection - Student Management</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+  <!-- Navbar Start -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">
+      <i class="bi bi-mortarboard-fill"></i> Holy Cross Middle School
+    </a>
+    <div class="d-flex ms-auto text-white">
+      <span class="me-3">
+        <i class="bi bi-calendar-event-fill"></i> Academic Year: <strong>2024 - 2025</strong>
+      </span>
+    </div>
+  </div>
+</nav>
+<!-- Navbar End -->
+
+<div class="container mt-5">
+  <h2 class="text-center mb-4"><i class="bi bi-cash-coin me-2"></i>Fees Collection</h2>
+
+  <form action="/feesCollectionForm" method="post" class="row g-3">
+    <div class="col-md-6">
+      <label for="studentName" class="form-label">Student Name</label>
+      <input type="text" class="form-control" name="studentName" required>
+    </div>
+
+    <div class="col-md-6">
+      <label for="rollNumber" class="form-label">Roll Number</label>
+      <input type="text" class="form-control" name="rollNumber" required>
+    </div>
+
+    <div class="col-md-6">
+      <label for="feesAmount" class="form-label">Fees Amount</label>
+      <input type="number" class="form-control" name="feesAmount" required>
+    </div>
+
+    <div class="col-md-6">
+      <label for="paymentDate" class="form-label">Payment Date</label>
+      <input type="date" class="form-control" name="paymentDate" required>
+    </div>
+
+    <div class="col-12">
+      <button type="submit" class="btn btn-primary">
+        <i class="bi bi-plus-circle me-1"></i>Add Fees Record
+      </button>
+      <a href="/fees_detail" class="btn btn-secondary">
+        <i class="bi bi-table me-1"></i>Amount Detail
+      </a>
+      <a href="/main" class="btn btn-info text-white">
+        <i class="bi bi-house-door me-1"></i>Index
+      </a>
+    </div>
+  </form>
+
+  <!-- 
+  <h4 class="mt-5"><i class="bi bi-credit-card-2-front me-2"></i>Fees Collection Records</h4>
+  <table class="table table-bordered table-striped mt-3" id="feesTable">
+    <thead class="table-dark">
+      <tr>
+        <th>Student Name</th>
+        <th>Roll Number</th>
+        <th>Fees Amount</th>
+        <th>Payment Date</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Dynamic fees rows go here -->
+    </tbody>
+  </table>
+  -->
+
+</div>
+
+<!-- Optional JavaScript if you use the commented dynamic table logic -->
+<!-- 
+<script>
+  $(document).ready(function () {
+    $('#feesCollectionForm').on('submit', function (e) {
+      e.preventDefault();
+
+      const row = `
+        <tr>
+          <td>${$('#studentName').val()}</td>
+          <td>${$('#rollNumber').val()}</td>
+          <td>${$('#feesAmount').val()}</td>
+          <td>${$('#paymentDate').val()}</td>
+          <td><button class="btn btn-sm btn-danger deleteBtn"><i class="bi bi-trash-fill"></i></button></td>
+        </tr>
+      `;
+
+      $('#feesTable tbody').append(row);
+      $('#feesCollectionForm')[0].reset();
+    });
+
+    $('#feesTable').on('click', '.deleteBtn', function () {
+      $(this).closest('tr').remove();
+    });
+  });
+</script>
+-->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

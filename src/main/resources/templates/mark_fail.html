@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>Failed Students</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body>
+
+<!-- <nav class="navbar navbar-dark bg-danger">
+  <div class="container-fluid">
+    <span class="navbar-brand mb-0 h1">📉 Failed Students</span>
+  </div>
+</nav> -->
+
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-danger">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#"><i class="bi bi-bar-chart-fill"></i> 📉 Failed Students</a>
+    <div class="d-flex ms-auto text-white">
+      <span><i class="bi bi-calendar-event-fill me-2"></i> Academic Year: <strong>2024 - 2025</strong></span>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <h3 class="text-center text-danger mb-3">Students Who Failed</h3>
+
+  <table class="table table-bordered table-striped">
+    <thead class="table-dark">
+      <tr>
+        <th>Name</th>
+        <th>Class</th>
+        <th>Tamil</th>
+        <th>English</th>
+        <th>Math</th>
+        <th>Science</th>
+        <th>Social</th>
+        <th>Total</th>
+        <th>Grade</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr th:each="m : ${failedList}">
+        <td th:text="${m.studentName}">Name</td>
+        <td th:text="${m.studentClass}">Class</td>
+        <td th:text="${m.tamil}">Tamil</td>
+        <td th:text="${m.english}">English</td>
+        <td th:text="${m.math}">Math</td>
+        <td th:text="${m.science}">Science</td>
+        <td th:text="${m.social}">Social</td>
+        <td th:text="${m.total}">Total</td>
+        <td th:text="${m.grade}">Grade</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="text-center">
+    <a href="/markview" class="btn btn-primary mt-3 ">⬅ Back to All Marks</a>
+     <a href="/main" class="btn btn-secondary mt-3">
+          <i class="bi bi-house-door"></i> Index
+    </a>
+    <a href="/low-attendance" class="btn btn-danger mt-3">
+  <i class="bi bi-exclamation-circle-fill me-2"></i> Low Attendance
+</a>
+  
+
+  </div>
+  <h4 class="mt-5 text-center">📊 Failed Students - Subject-wise Marks</h4>
+<canvas id="failedChart" height="120"></canvas>
+</div>
+<div class="mt-4" style="overflow-x:auto;">
+  <canvas id="failedChart" height="120"></canvas>
+</div>
+
+
+</body>
+
+<script th:inline="javascript">
+  /*<![CDATA[*/
+  const failedStudents = /*[[${failedList}]]*/ [];
+
+  const labels = failedStudents.map(s => s.studentName);
+  const tamilMarks = failedStudents.map(s => s.tamil);
+  const englishMarks = failedStudents.map(s => s.english);
+  const mathMarks = failedStudents.map(s => s.math);
+  const scienceMarks = failedStudents.map(s => s.science);
+  const socialMarks = failedStudents.map(s => s.social);
+
+  const data = {
+    labels: labels,
+    datasets: [
+      {
+        label: 'Tamil',
+        backgroundColor: '#e74c3c',
+        data: tamilMarks
+      },
+      {
+        label: 'English',
+        backgroundColor: '#3498db',
+        data: englishMarks
+      },
+      {
+        label: 'Math',
+        backgroundColor: '#f39c12',
+        data: mathMarks
+      },
+      {
+        label: 'Science',
+        backgroundColor: '#2ecc71',
+        data: scienceMarks
+      },
+      {
+        label: 'Social',
+        backgroundColor: '#9b59b6',
+        data: socialMarks
+      }
+    ]
+  };
+
+  const config = {
+    type: 'bar',
+    data: data,
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position: 'top' },
+        title: {
+          display: false,
+        }
+      },
+      scales: {
+        x: { stacked: true },
+        y: {
+          stacked: true,
+          beginAtZero: true,
+          max: 100
+        }
+      }
+    }
+  };
+
+  new Chart(document.getElementById('failedChart'), config);
+  /*]]>*/
+</script>
+
+</html>

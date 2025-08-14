@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Library Book Records</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Navbar Start -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#"> 
+      <i class="bi bi-mortarboard-fill"></i> Holy Cross Middle School
+    </a>
+    <div class="d-flex ms-auto text-white">
+      <span class="me-3">
+        <i class="bi bi-calendar-event-fill"></i> Academic Year: <strong>2024 - 2025</strong>
+      </span>
+    </div>
+  </div>
+</nav>
+<!-- Navbar End -->
+
+<div class="container-fluid">
+  <div class="row min-vh-100">
+
+    <!-- Sidebar -->
+    <nav class="col-md-3 col-lg-2 d-md-block bg-dark text-white sidebar py-4">
+      <div class="position-sticky">
+        <h4 class="text-center text-light mb-4"><i class="bi bi-journal-bookmark me-2"></i>Menu</h4>
+        <ul class="nav flex-column px-3">
+          <li class="nav-item"><a class="nav-link text-white" href="/admissionForm"><i class="bi bi-person-plus me-2"></i>Admission</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="/attendence_view"><i class="bi bi-check2-square me-2"></i>Attendance</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="/book_view"><i class="bi bi-book me-2"></i>Books</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="/bus_detail"><i class="bi bi-bus-front me-2"></i>Bus</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="/fees_detail"><i class="bi bi-currency-rupee me-2"></i>Fees</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="/institution_view"><i class="bi bi-buildings me-2"></i>Institution</a></li>
+          <li class="nav-item"><a class="nav-link active text-light fw-bold" href="/library_view"><i class="bi bi-journals me-2"></i>Library</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="/markview"><i class="bi bi-card-checklist me-2"></i>Marks</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="/Tc_view"><i class="bi bi-file-earmark-text me-2"></i>TC</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4 bg-light">
+      <h2 class="text-center mb-4"><i class="bi bi-journals me-2"></i>Library Book Records</h2>
+
+      <!-- Search Bar -->
+      <div class="mb-3" style="max-width: 400px;">
+        <input type="text" id="searchInput" class="form-control" placeholder="🔍 Search by any field...">
+      </div>
+
+      <!-- Table -->
+      <table class="table table-bordered table-striped table-hover" id="libraryTable">
+        <thead class="table-dark">
+          <tr>
+             <th><input type="checkbox" id="selectAll" /></th>
+            <th>Student ID</th>
+            <th>Book Title</th>
+            <th>Author Name</th>
+            <th>Issue Date</th>
+            <th>Return Date</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="find : ${data}">
+             <td><input type="checkbox" class="rowCheckbox" th:value="${find.id}" /></td>
+            <td th:text="${find.studentId}">Student ID</td>
+            <td th:text="${find.bookTitle}">Book Title</td>
+            <td th:text="${find.authorName}">Author Name</td>
+            <td th:text="${find.issueDate}">Issue Date</td>
+            <td th:text="${find.returnDate}">Return Date</td>
+            <td>
+              <a th:href="@{'/library_edi?pass=' + ${find.id}}" class="btn btn-sm btn-warning me-1">
+                <i class="bi bi-pencil-square"></i> Edit
+              </a>
+              <a th:href="@{'/library_delete?remove=' + ${find.id}}" class="btn btn-sm btn-danger">
+                <i class="bi bi-trash"></i> Delete
+              </a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="mb-3">
+  <button id="deleteSelectedBtn" class="btn btn-danger">
+    <i class="bi bi-trash3-fill me-1"></i> Delete Selected
+  </button>
+</div>
+
+
+             <nav class="mt-4" aria-label="Page navigation example">
+    <ul class="pagination justify-content-center">
+        <li class="page-item" th:classappend="${currentPage == 0} ? 'disabled'">
+            <a class="page-link" th:href="@{/library_view(page=${currentPage - 1})}">Previous</a>
+        </li>
+
+        <li class="page-item" th:each="i : ${#numbers.sequence(0, totalPages - 1)}"
+            th:classappend="${i} == ${currentPage} ? 'active'">
+            <a class="page-link" th:href="@{/library_view(page=${i})}" th:text="${i + 1}">1</a>
+        </li>
+
+        <li class="page-item" th:classappend="${currentPage == totalPages - 1} ? 'disabled'">
+            <a class="page-link" th:href="@{/library_view(page=${currentPage + 1})}">Next</a>
+        </li>
+    </ul>
+</nav>
+
+      <!-- No records found message -->
+      <div id="noRecordsMessage" class="text-center text-danger d-none">
+        <i class="bi bi-exclamation-circle"></i> No records found.
+      </div>
+
+      <!-- Buttons -->
+      <div class="text-center mt-4">
+        <a href="/library-management" class="btn btn-primary me-2">
+          <i class="bi bi-file-earmark-plus"></i> Go to Form Page
+        </a>
+        <a href="/main" class="btn btn-secondary">
+          <i class="bi bi-house-door"></i> Index
+        </a>
+      </div>
+
+    
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Search Filter Script -->
+<script>
+  document.getElementById('searchInput').addEventListener('keyup', function () {
+    const filter = this.value.toLowerCase();
+    const rows = document.querySelectorAll('#libraryTable tbody tr');
+    let visible = false;
+
+    rows.forEach(row => {
+      const text = row.textContent.toLowerCase();
+      if (text.includes(filter)) {
+        row.style.display = '';
+        visible = true;
+      } else {
+        row.style.display = 'none';
+      }
+    });
+
+    document.getElementById('noRecordsMessage').classList.toggle('d-none', visible);
+  });
+
+
+
+  document.getElementById('selectAll').addEventListener('change', function () {
+    document.querySelectorAll('.rowCheckbox').forEach(cb => cb.checked = this.checked);
+  });
+
+  document.getElementById('deleteSelectedBtn').addEventListener('click', function () {
+    const selectedIds = Array.from(document.querySelectorAll('.rowCheckbox:checked')).map(cb => cb.value);
+
+    if (selectedIds.length === 0) {
+      alert("Please select at least one record to delete.");
+      return;
+    }
+
+    if (!confirm("Are you sure you want to delete the selected records?")) return;
+
+    fetch('/delete-multiple-library', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(selectedIds)
+    })
+    .then(res => {
+      if (res.ok) {
+        alert("Selected records deleted successfully.");
+        location.reload();
+      } else {
+        alert("Error deleting records.");
+      }
+    });
+  });
+
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fees List</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+</head>
+<body>
+<!-- Navbar Start -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">
+      <i class="bi bi-mortarboard-fill"></i> Holy Cross Middle School
+    </a>
+    <div class="d-flex ms-auto text-white">
+      <span class="me-3">
+        <i class="bi bi-calendar-event-fill"></i> Academic Year: <strong>2024 - 2025</strong>
+      </span>
+    </div>
+  </div>
+</nav>
+<!-- Navbar End -->
+
+  <div class="container-fluid">
+    <div class="row min-vh-100">
+      
+      <!-- Sidebar -->
+      <nav class="col-md-3 col-lg-2 d-md-block bg-dark text-white sidebar py-4">
+        <div class="position-sticky">
+          <h4 class="text-center text-light mb-4">📊 Dashboard</h4>
+          <ul class="nav flex-column px-3">
+            <li class="nav-item"><a class="nav-link text-white" href="/admissionForm"><i class="bi bi-person-plus-fill me-2"></i>Admission</a></li>
+            <li class="nav-item"><a class="nav-link text-white" href="/attendence_view"><i class="bi bi-calendar-check me-2"></i>Attendance</a></li>
+            <li class="nav-item"><a class="nav-link text-white" href="/book_view"><i class="bi bi-book-half me-2"></i>Books</a></li>
+            <li class="nav-item"><a class="nav-link text-white" href="/bus_detail"><i class="bi bi-bus-front me-2"></i>Bus</a></li>
+            <li class="nav-item"><a class="nav-link text-white active" href="/fees_detail"><i class="bi bi-cash-coin me-2"></i>Fees</a></li>
+            <li class="nav-item"><a class="nav-link text-white" href="/institution_view"><i class="bi bi-building me-2"></i>Institution</a></li>
+            <li class="nav-item"><a class="nav-link text-white" href="/library_view"><i class="bi bi-journal-bookmark-fill me-2"></i>Library</a></li>
+            <li class="nav-item"><a class="nav-link text-white" href="/markview"><i class="bi bi-bar-chart-steps me-2"></i>Marks</a></li>
+            <li class="nav-item"><a class="nav-link text-white" href="/Tc_view"><i class="bi bi-file-earmark-break-fill me-2"></i>TC</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <!-- Main Content -->
+      <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4 bg-light">
+        <h2 class="mb-4"><i class="bi bi-collection me-2"></i>Fees Collection Records</h2>
+
+        <!-- Search Bar -->
+        <div class="mb-3" style="max-width: 400px;">
+          <input type="text" id="searchInput" class="form-control" placeholder="🔍 Search by any field...">
+        </div>
+
+        <!-- Table -->
+        <table class="table table-bordered table-striped table-hover" id="feesTable">
+          <thead class="table-dark">
+            <tr>
+                <th><input type="checkbox" id="selectAll" /></th>
+              <th>Student Name</th>
+              <th>Roll Number</th>
+              <th>Fees Amount</th>
+              <th>Payment Date</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="find : ${data}">
+               <td><input type="checkbox" class="rowCheckbox" th:value="${find.id}" /></td>
+              <td th:text="${find.studentName}">Student Name</td>
+              <td th:text="${find.rollNumber}">Roll Number</td>
+              <td th:text="${find.feesAmount}">Fees Amount</td>
+              <td th:text="${find.paymentDate}">Payment Date</td>
+              <td>
+                <a th:href="@{'/fees_edi?pass=' + ${find.id}}" class="btn btn-sm btn-warning me-1">
+                  <i class="bi bi-pencil-square"></i>
+                </a>
+                <a th:href="@{'/fees_del?remove=' + ${find.id}}" class="btn btn-sm btn-danger">
+                  <i class="bi bi-trash-fill"></i>
+                </a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="mt-3">
+  <button id="deleteSelectedBtn" class="btn btn-danger">
+    <i class="bi bi-trash3-fill me-1"></i> Delete Selected
+  </button>
+</div>
+
+
+                 <nav class="mt-4" aria-label="Page navigation example">
+    <ul class="pagination justify-content-center">
+        <li class="page-item" th:classappend="${currentPage == 0} ? 'disabled'">
+            <a class="page-link" th:href="@{/fees_detail(page=${currentPage - 1})}">Previous</a>
+        </li>
+
+        <li class="page-item" th:each="i : ${#numbers.sequence(0, totalPages - 1)}"
+            th:classappend="${i} == ${currentPage} ? 'active'">
+            <a class="page-link" th:href="@{/fees_detail(page=${i})}" th:text="${i + 1}">1</a>
+        </li>
+
+        <li class="page-item" th:classappend="${currentPage == totalPages - 1} ? 'disabled'">
+            <a class="page-link" th:href="@{/fees_detail(page=${currentPage + 1})}">Next</a>
+        </li>
+    </ul>
+</nav>
+
+
+        <!-- No Records Found Message -->
+        <div id="noRecordsMessage" class="text-center text-danger d-none">
+          <i class="bi bi-exclamation-circle-fill"></i> No records found.
+        </div>
+
+        <!-- Buttons -->
+        <a href="/fees-collection" class="btn btn-primary mt-3">
+          <i class="bi bi-plus-circle me-1"></i>Form Page
+        </a>
+        <a href="/main" class="btn btn-secondary mt-3">
+          <i class="bi bi-house-door me-1"></i>Index
+        </a>
+
+
+
+  <!-- Bootstrap -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Search Script -->
+  <script>
+    document.getElementById('searchInput').addEventListener('keyup', function () {
+      let filter = this.value.toLowerCase();
+      let rows = document.querySelectorAll('#feesTable tbody tr');
+      let anyVisible = false;
+
+      rows.forEach(row => {
+        let text = row.textContent.toLowerCase();
+        if (text.includes(filter)) {
+          row.style.display = '';
+          anyVisible = true;
+        } else {
+          row.style.display = 'none';
+        }
+      });
+
+      document.getElementById('noRecordsMessage').classList.toggle('d-none', anyVisible);
+    });
+
+
+  
+  // Toggle all checkboxes
+  document.getElementById('selectAll').addEventListener('change', function () {
+    document.querySelectorAll('.rowCheckbox').forEach(cb => cb.checked = this.checked);
+  });
+
+  // Delete selected rows
+  document.getElementById('deleteSelectedBtn').addEventListener('click', function () {
+    const selectedIds = Array.from(document.querySelectorAll('.rowCheckbox:checked')).map(cb => cb.value);
+    
+    if (selectedIds.length === 0) {
+      alert("Please select at least one record to delete.");
+      return;
+    }
+
+    if (!confirm("Are you sure you want to delete the selected records?")) return;
+
+    fetch('/delete-multiple-fees', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(selectedIds)
+    })
+    .then(response => {
+      if (response.ok) {
+        alert("Selected records deleted successfully.");
+        location.reload();
+      } else {
+        alert("Error deleting records.");
+      }
+    });
+  });
+
+
+  </script>
+</body>
+</html>

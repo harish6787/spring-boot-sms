@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Low Attendance</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body>
+
+<!-- Navbar Start -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">
+      <i class="bi bi-mortarboard-fill"></i> Holy Cross Middle School
+    </a>
+    <div class="d-flex ms-auto text-white">
+      <span class="me-3">
+        <i class="bi bi-calendar-event-fill"></i> Academic Year: <strong>2024 - 2025</strong>
+      </span>
+    </div>
+  </div>
+</nav>
+<!-- Navbar End -->
+
+<div class="container mt-4">
+  <h2 class="mb-4">🚨 Students with Low Attendance</h2>
+
+  <table class="table table-bordered">
+    <thead class="table-primary">
+      <tr>
+        <th>Student Name</th>
+        <th>Roll Number</th>
+        <th>Attendance %</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr th:each="student : ${lowAttendanceList}" 
+          th:classappend="${student.percentage < 75.0} ? 'table-warning' : 'table-success'">
+        <td th:text="${student.studentName}"></td>
+        <td th:text="${student.rollNumber}"></td>
+        <td th:text="${#numbers.formatDecimal(student.percentage, 0, 2)} + '%'"></td>
+        <td>
+          <span th:if="${student.percentage < 75.0}" class="badge bg-warning text-dark">
+            Warning
+          </span>
+          <span th:if="${student.percentage >= 75.0}" class="badge bg-success">
+            Good
+          </span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <a href="/main" class="btn btn-secondary me-2">
+    <i class="bi bi-arrow-left-circle"></i> Back to Index
+  </a>
+
+  <a href="/student-attendance" class="btn btn-primary">
+    <i class="bi bi-check2-square"></i> Attendance Page
+  </a>
+
+  <a href="/fail-marks" class="btn btn-danger">🔻 View Failed Students</a>
+
+  <a href="/fees-unpaid" class="btn btn-danger ">
+    <i class="bi bi-exclamation-circle me-2"></i> fees Unpaid Only
+</a>
+
+
+<!-- <a href="/fees-unpaid" class="btn btn-danger ">
+  <i class="bi bi-exclamation-diamond"></i> View Unpaid fees
+</a> -->
+
+
+  <h4 class="mt-5 text-center">📊 Attendance Percentage Chart</h4>
+<canvas id="attendanceChart" height="120"></canvas>
+
+<div style="overflow-x: auto;">
+  <canvas id="attendanceChart" height="120"></canvas>
+</div>
+
+</div>
+
+</body>
+<script th:inline="javascript">
+/*<![CDATA[*/
+const attendanceData = /*[[${lowAttendanceList}]]*/ [];
+
+const labels = attendanceData.map(s => s.studentName + ' (' + s.rollNumber + ')');
+const percentages = attendanceData.map(s => s.percentage);
+
+const data = {
+    labels: labels,
+    datasets: [{
+        label: 'Attendance %',
+        backgroundColor: percentages.map(p => p < 75 ? '#f39c12' : '#3498db'),
+        data: percentages
+    }]
+};
+
+const config = {
+    type: 'bar',
+    data: data,
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { display: false },
+            title: {
+                display: false,
+                text: 'Attendance Percentage'
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                max: 100,
+                ticks: {
+                    stepSize: 10,
+                    callback: value => value + '%'
+                }
+            }
+        }
+    }
+};
+
+new Chart(document.getElementById('attendanceChart'), config);
+/*]]>*/
+</script>
+
+</html>

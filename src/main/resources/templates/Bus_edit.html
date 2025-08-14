@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+  <!-- Navbar Start -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">
+      <i class="bi bi-mortarboard-fill"></i> Holy Cross Middle School
+    </a>
+    <div class="d-flex ms-auto text-white">
+      <span class="me-3">
+        <i class="bi bi-calendar-event-fill"></i> Academic Year: <strong>2024 - 2025</strong>
+      </span>
+    </div>
+  </div>
+</nav>
+<!-- Navbar End -->
+    <form action="/bus_update" method="post">
+      <input type="hidden" name="id" th:value="${data.id}">
+
+      <label for="">Bus Number</label>
+      <input type="number" name="busNumber" th:value="${data.busNumber}"><br><br>
+
+      <label for="">RouteName</label>
+      <input type="text" name="routeName" th:value="${data.routeName}"><br><br>
+
+      <label for="">DriverName</label>
+      <input type="text" name="driverName" th:value="${data.driverName}"><br><br>
+
+      <label for="">pickupLocation</label>
+      <input type="text" name="pickupLocation" th:value="${data.pickupLocation}"><br><br>
+
+      <label for="">DropoffLocation</label>
+      <input type="text" name="dropoffLocation" th:value="${data.dropoffLocation}"><br><br>
+
+      <button type="submit">Update</button>
+      <a href="/bus_detail">Bus Detail</a>
+      
+      <a href="/main">Index</a>
+    </form>
+</body>
+</html> 

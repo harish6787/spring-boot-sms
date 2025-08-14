@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mark Processing</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Navbar Start -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">
+      <i class="bi bi-mortarboard-fill"></i> Holy Cross Middle School
+    </a>
+    <div class="d-flex ms-auto text-white">
+      <span class="me-3">
+        <i class="bi bi-calendar-event-fill"></i> Academic Year: <strong>2024 - 2025</strong>
+      </span>
+    </div>
+  </div>
+</nav>
+<!-- Navbar End -->
+
+ <div class="container mt-5">
+  <h2 class="text-center mb-4">📚 Mark Processing</h2>
+
+  <form action="/markForm" method="post">
+    <div class="row g-3 mb-3">
+      <div class="col-md-6">
+        <label for="studentName" class="form-label">Student Name</label>
+        <input type="text" class="form-control" id="studentName" name="studentName" required>
+      </div>
+      <div class="col-md-6">
+        <label for="studentClass" class="form-label">Class</label>
+        <input type="text" class="form-control" id="studentClass" name="studentClass" required>
+      </div>
+    </div>
+
+    <h5 class="mt-4">Subject Marks</h5>
+    <div class="row g-3 mb-3">
+      <div class="col-md-2">
+        <label for="tamil" class="form-label">Tamil</label>
+        <input type="number" class="form-control" id="tamil" name="tamil" required>
+      </div>
+      <div class="col-md-2">
+        <label for="english" class="form-label">English</label>
+        <input type="number" class="form-control" id="english" name="english" required>
+      </div>
+      <div class="col-md-2">
+        <label for="math" class="form-label">Math</label>
+        <input type="number" class="form-control" id="math" name="math" required>
+      </div>
+      <div class="col-md-2">
+        <label for="science" class="form-label">Science</label>
+        <input type="number" class="form-control" id="science" name="science" required>
+      </div>
+      <div class="col-md-2">
+        <label for="social" class="form-label">Social</label>
+        <input type="number" class="form-control" id="social" name="social" required>
+      </div>
+    </div>
+
+    <div class="row mt-4">
+      <div class="col-md-4 d-grid mb-2">
+        <button type="submit" class="btn btn-primary btn-lg ">📤 Submit Marks</button>
+      </div>
+      <div class="col-md-4 d-grid mb-2">
+        <a href="/markview" class="btn btn-success btn-lg ">📊 View Mark Table</a>
+      </div>
+      <div class="col-md-4 d-grid mb-2">
+        <a href="/main" class="btn btn-secondary btn-lg ">🏠 Back to Index</a>
+      </div>
+    </div>
+  </form>
+</div>
+
+
+  <!-- Bootstrap JS (optional, only if you use dynamic components like modal, toast, etc.) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+
+
+  <!-- <h4 class="mt-5">🧾 Mark Sheet</h4>
+  <table class="table table-bordered table-striped" id="markTable">
+    <thead class="table-dark">
+      <tr>
+        <th>Student ID</th>
+        <th>Name</th>
+        <th>Class</th>
+        <th>Tamil</th>
+        <th>English</th>
+        <th>Math</th>
+        <th>Science</th>
+        <th>Social</th>
+        <th>Total</th>
+        <th>Grade</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Rows will be added dynamically -->
+    <!-- </tbody>
+  </table>
+</div>
+
+<script>
+  function calculateGrade(total) {
+    if (total >= 450) return 'A+';
+    else if (total >= 400) return 'A';
+    else if (total >= 350) return 'B';
+    else if (total >= 300) return 'C';
+    else return 'Fail';
+  }
+
+  $(document).ready(function () {
+    $('#markForm').on('submit', function (e) {
+      e.preventDefault();
+
+      const studentId = $('#studentId').val();
+      const studentName = $('#studentName').val();
+      const Class = $('#Class').val();
+      const tamil = parseInt($('#tamil').val());
+      const english = parseInt($('#english').val());
+      const math = parseInt($('#math').val());
+      const science = parseInt($('#science').val());
+      const social = parseInt($('#social').val());
+
+      const total = tamil + english + math + science + social;
+      const grade = calculateGrade(total);
+
+      const data = {
+        studentId,
+        studentName,
+        Class,
+        tamil,
+        english,
+        math,
+        science,
+        social,
+        total,
+        grade
+      };
+
+      $.ajax({
+        url: '/submit-mark',
+        type: 'POST',
+        contentType: 'application/json',
+        data: JSON.stringify(data),
+        success: function (response) {
+          alert("data enter success"); 
+          const row = `
+            <tr>
+              <td>${response.studentId}</td>
+              <td>${response.studentName}</td>
+              <td>${response.Class}</td>
+              <td>${response.tamil}</td>
+              <td>${response.english}</td>
+              <td>${response.math}</td>
+              <td>${response.science}</td>
+              <td>${response.social}</td>
+              <td>${response.total}</td>
+              <td>${response.grade}</td>
+              <td><button class="btn btn-sm btn-danger deleteBtn" data-id="${response.id}">Delete</button></td>
+            </tr>`;
+          $('#markTable tbody').append(row);
+          $('#markForm')[0].reset();
+          alert("data enter success");      //
+        },
+        error: function () {
+          alert("Failed to submit marks");
+        }
+      });
+    });
+
+    $('#markTable').on('click', '.deleteBtn', function () {
+      const row = $(this).closest('tr');
+      const id = $(this).data('id');
+
+      $.ajax({
+        url: `/delete-mark/${id}`,
+        type: 'DELETE',
+        success: function () {
+          row.remove();
+        }
+      });
+    });
+  });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script> --> -->
+</body>
+</html>

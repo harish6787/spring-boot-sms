@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fees Update Form</title>
+   
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navbar Start -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">
+      <i class="bi bi-mortarboard-fill"></i> Holy Cross Middle School
+    </a>
+    <div class="d-flex ms-auto text-white">
+      <span class="me-3">
+        <i class="bi bi-calendar-event-fill"></i> Academic Year: <strong>2024 - 2025</strong>
+      </span>
+    </div>
+  </div>
+</nav>
+<!-- Navbar End -->
+    <div class="container mt-5">
+        <h2 class="mb-4">Update Fees</h2>
+        <form action="/fees_update" method="post">
+            <input type="hidden" name="id" th:value="${data.id}">
+
+            <div class="mb-3">
+                <label for="studentName" class="form-label">Student Name</label>
+                <input type="text" class="form-control" id="studentName" name="studentName" th:value="${data.studentName}">
+            </div>
+
+            <div class="mb-3">
+                <label for="rollNumber" class="form-label">Roll Number</label>
+                <input type="text" class="form-control" id="rollNumber" name="rollNumber" th:value="${data.rollNumber}">
+            </div>
+
+            <div class="mb-3">
+                <label for="feesAmount" class="form-label">Fees Amount</label>
+                <input type="number" class="form-control" id="feesAmount" name="feesAmount" th:value="${data.feesAmount}">
+            </div>
+
+            <div class="mb-3">
+                <label for="paymentDate" class="form-label">Payment Date</label>
+                <input type="date" class="form-control" id="paymentDate" name="paymentDate" th:value="${data.paymentDate}">
+            </div>
+
+            <button type="submit" class="btn btn-primary">Update</button>
+            <a href="/fees-collection" class="btn btn-secondary ms-2">Form Page</a>
+            <a href="/main" class="btn btn-secondary ms-2">Index</a>
+        </form>
+    </div>
+
+   
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

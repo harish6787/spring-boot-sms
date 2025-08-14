@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Fee View</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <style>
+        .search-container {
+            max-width: 600px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar Start -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">
+      <i class="bi bi-mortarboard-fill"></i> Holy Cross Middle School
+    </a>
+    <div class="d-flex ms-auto text-white">
+      <span class="me-3">
+        <i class="bi bi-calendar-event-fill"></i> Academic Year: <strong>2024 - 2025</strong>
+      </span>
+    </div>
+  </div>
+</nav>
+<!-- Navbar End -->
+
+<div class="container-fluid">
+    <div class="row min-vh-100">
+        <!-- Sidebar -->
+        <nav class="col-md-3 col-lg-2 d-md-block bg-dark text-white sidebar py-4">
+            <div class="position-sticky">
+                <h4 class="text-center mb-4">Dashboard</h4>
+                <ul class="nav flex-column px-3">
+                    <li class="nav-item"><a class="nav-link text-white" href="/admissionForm"><i class="bi bi-person-plus-fill me-2"></i> Admission</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="/attendence_view"><i class="bi bi-check2-square me-2"></i> Attendance</a></li>
+                    <li class="nav-item"><a class="nav-link text-white active" href="/book_view"><i class="bi bi-book-half me-2"></i> Books</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="/bus_detail"><i class="bi bi-bus-front-fill me-2"></i> Bus</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="/fees_detail"><i class="bi bi-currency-dollar me-2"></i> Fees</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="/institution_view"><i class="bi bi-building me-2"></i> Institution</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="/library_view"><i class="bi bi-journal-bookmark-fill me-2"></i> Library</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="/markview"><i class="bi bi-file-earmark-text me-2"></i> Marks</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="/Tc_view"><i class="bi bi-card-checklist me-2"></i> Transfer Certificate</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+            <h2 class="mb-4"><i class="bi bi-book me-2"></i> Book Fees Records</h2>
+
+            <!-- Search Bar -->
+            <div class="search-container">
+                <input type="text" id="searchInput" class="form-control" placeholder="Search Book Fees Records...">
+            </div>
+
+            <table class="table table-bordered table-striped" id="feesTable">
+                <thead class="table-dark">
+                <tr>
+                  <th><input type="checkbox" id="selectAll" /></th>
+                    <th>Student Id</th>
+                    <th>Student Name</th>
+                    <th>Class</th>
+                    <th>Book Fee</th>
+                    <th>Lab Fee</th>
+                    <th>Sports Fee</th>
+                    <th>Other Fee</th>
+                    <th>Paid</th>
+                    <th>Balance</th>
+                    <th>Total</th>
+                    <th>Action</th>
+                    <th>Pay</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="fee : ${data}">
+                   <td><input type="checkbox" class="rowCheckbox" th:value="${fee.id}" /></td>
+                    <td th:text="${fee.studentId}">Student Id</td>
+                    <td th:text="${fee.studentName}">Student name</td>
+                    <td th:text="${fee.className}">Class</td>
+                    <td th:text="${fee.bookFee}">Book Fee</td>
+                    <td th:text="${fee.labFee}">Lab Fee</td>
+                    <td th:text="${fee.sportsFee}">Sports Fee</td>
+                    <td th:text="${fee.otherFee}">Other Fee</td>
+                    <td th:text="${fee.paid}">Paid</td>
+                    <td th:text="${fee.total - fee.paid}">Balance</td>
+                    <td th:text="${fee.total}">Total</td>
+                    <td>
+                        <a th:href="@{'/book_edi?pass=' + ${fee.id}}" class="btn btn-sm btn-warning"><i class="bi bi-pencil-square"></i> Edit</a>
+                        <a th:href="@{'/book_delete?remove=' + ${fee.id}}" class="btn btn-sm btn-danger"><i class="bi bi-trash"></i> Delete</a>
+                    </td>
+                    <td>
+                        <a href="#" class="btn btn-sm btn-success" data-bs-toggle="modal" th:attr="data-bs-target='#payModal'" th:attrappend=" onclick='setPaymentId(' + ${fee.id} + ')'" >
+                            <i class="bi bi-cash-coin"></i> Pay
+                        </a>
+                    </td>
+                </tr>
+                <tr id="noMatchRow" style="display: none;">
+                    <td colspan="12" class="text-center text-danger">No book fee records found.</td>
+                </tr>
+                </tbody>
+            </table>
+
+            <div class="text-center mt-3">
+    <button class="btn btn-danger" id="deleteSelectedBtn">
+        <i class="bi bi-trash"></i> Delete Selected
+    </button>
+</div>
+
+
+            <!-- Payment Modal -->
+            <div class="modal fade" id="payModal" tabindex="-1" aria-labelledby="payModalLabel" aria-hidden="true">
+              <div class="modal-dialog">
+                <form th:action="@{/book_payment}" method="post">
+                  <input type="hidden" name="id" id="paymentId" />
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h5 class="modal-title" id="payModalLabel">Enter Payment</h5>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                      <div class="mb-3">
+                        <label for="amount" class="form-label">Amount Paid</label>
+                        <input type="number" class="form-control" name="amount" min="0" required />
+                      </div>
+                    </div>
+                    <div class="modal-footer">
+                      <button type="submit" class="btn btn-primary">Submit Payment</button>
+                      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- Pagination Section -->
+            <nav th:if="${totalPages > 1}" aria-label="Page navigation" class="mt-4">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item" th:classappend="${currentPage == 0} ? 'disabled'">
+                        <a class="page-link" th:href="@{'/book_view?page=' + ${currentPage - 1}}">Previous</a>
+                    </li>
+                    <li class="page-item" th:each="i : ${#numbers.sequence(0, totalPages - 1)}" th:classappend="${i == currentPage} ? 'active'">
+                        <a class="page-link" th:href="@{'/book_view?page=' + ${i}}" th:text="${i + 1}">1</a>
+                    </li>
+                    <li class="page-item" th:classappend="${currentPage == totalPages - 1} ? 'disabled'">
+                        <a class="page-link" th:href="@{'/book_view?page=' + ${currentPage + 1}}">Next</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <a href="/book-fees-others" class="btn btn-primary mt-3"><i class="bi bi-plus-circle me-2"></i> Add New Fee</a>
+            <a href="/main" class="btn btn-secondary mt-3"><i class="bi bi-house-door-fill me-2"></i> Index</a>
+
+        </main>
+    </div>
+</div>
+
+<!-- Scripts -->
+<script>
+    document.getElementById('searchInput').addEventListener('keyup', function () {
+        let filter = this.value.toLowerCase();
+        let rows = document.querySelectorAll('#feesTable tbody tr');
+        let hasVisibleRow = false;
+
+        rows.forEach(row => {
+            if (row.id === 'noMatchRow') return;
+            let match = Array.from(row.cells).some(cell => cell.textContent.toLowerCase().includes(filter));
+            row.style.display = match ? '' : 'none';
+            if (match) hasVisibleRow = true;
+        });
+
+        document.getElementById('noMatchRow').style.display = hasVisibleRow ? 'none' : '';
+    });
+
+    function setPaymentId(id) {
+        document.getElementById("paymentId").value = id;
+    }
+
+
+ 
+    // Select/Deselect All
+    document.getElementById('selectAll').addEventListener('change', function () {
+        document.querySelectorAll('.rowCheckbox').forEach(cb => cb.checked = this.checked);
+    });
+
+    // Delete Selected Button Logic
+    document.getElementById('deleteSelectedBtn').addEventListener('click', function () {
+        const selectedIds = Array.from(document.querySelectorAll('.rowCheckbox:checked')).map(cb => cb.value);
+        if (selectedIds.length === 0) {
+            alert("Please select at least one record to delete.");
+            return;
+        }
+        if (!confirm("Are you sure you want to delete the selected records?")) return;
+
+        fetch('/book-delete-multiple', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(selectedIds)
+        })
+        .then(response => {
+            if (response.ok) {
+                alert("Selected records deleted successfully.");
+                location.reload();
+            } else {
+                alert("Failed to delete selected records.");
+            }
+        });
+    });
+
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

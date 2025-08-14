@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>School Management Modules</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <!-- Bootstrap CSS & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+    .module-card {
+      transition: transform 0.2s ease-in-out;
+      cursor: pointer;
+    }
+    .module-card:hover {
+      transform: scale(1.03);
+    }
+
+   
+@keyframes blink {
+  0%   { opacity: 1; }
+  50%  { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.blinking {
+  animation: blink 1s infinite;
+}
+
+ .blinking-bg {
+    animation: blinkWarning 1s infinite;
+  }
+
+  @keyframes blinkWarning {
+    0%   { background-color: #ff0707; } /* Bootstrap warning color */
+    50%  { background-color: #fff3cd; } /* Lighter shade */
+    100% { background-color: #ff0707; }
+  }
+
+
+  </style>
+</head>
+<body>
+
+<!-- Navbar Start -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">
+      <i class="bi bi-mortarboard-fill"></i> Holy Cross Middle School
+    </a>
+
+    <div class="d-flex ms-auto align-items-center gap-3 text-white">
+      <span>
+        <i class="bi bi-calendar-event-fill"></i> Academic Year: <strong>2024 - 2025</strong>
+      </span>
+
+      <!-- Notification Button -->
+      <a href="/low-attendance" class="btn btn-warning text-dark blinking-bg d-flex align-items-center">
+        <i class="bi bi-bell-fill me-1"></i> Notification
+      </a>
+    </div>
+  </div>
+</nav>
+<!-- Navbar End -->
+
+
+
+
+  <div class="container py-5">
+    <h2 class="text-center mb-5">📘 Holly Cross Middle School</h2>
+
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+      <!-- Each module card -->
+
+
+<!-- 
+       <div class="col">
+  <div class="card module-card shadow-sm blinking-bg text-dark">
+    <div class="card-body">
+      <h5 class="card-title">
+        <i class="bi bi-bell-fill text-dark"></i> Notification
+      </h5>
+      <a href="/low-attendance" class="stretched-link"></a>
+    </div>
+  </div>
+</div> -->
+
+<!-- 
+      <div class="col">
+        <div class="card module-card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">
+              <i class="bi bi-pencil-square text-primary"></i> Mark Processing
+            </h5>
+            <a href="mark-processing" class="stretched-link"></a>
+          </div>
+        </div>
+      </div> -->
+
+      <div class="col">
+        <div class="card module-card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">
+              <i class="bi bi-bus-front-fill text-success"></i> Transportation
+            </h5>
+            <a href="transportation" class="stretched-link"></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card module-card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">
+              <i class="bi bi-journal-bookmark-fill text-warning"></i> Library Management
+            </h5>
+            <a href="library-management" class="stretched-link"></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card module-card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">
+              <i class="bi bi-file-earmark-text text-info"></i> Transfer Certificate
+            </h5>
+            <a href="transfer-certificate" class="stretched-link"></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card module-card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">
+              <i class="bi bi-cash-stack text-danger"></i> Book Fees & Others
+            </h5>
+            <a href="book-fees-others" class="stretched-link"></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card module-card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">
+              <i class="bi bi-chat-dots-fill text-success"></i> SMS Gateway
+            </h5>
+            <a href="sms-gateway" class="stretched-link"></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card module-card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">
+              <i class="bi bi-envelope-fill text-primary"></i> Email Gateway
+            </h5>
+            <a href="email-gateway" class="stretched-link"></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card module-card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">
+              <i class="bi bi-building text-secondary"></i> Institution
+            </h5>
+            <a href="institution" class="stretched-link"></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card module-card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">
+              <i class="bi bi-person-plus-fill text-warning"></i> Admission
+            </h5>
+            <a href="admission" class="stretched-link"></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card module-card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">
+              <i class="bi bi-credit-card-fill text-danger"></i> Fees Collection
+            </h5>
+            <a href="fees-collection" class="stretched-link"></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card module-card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">
+              <i class="bi bi-check2-square text-primary"></i> Student Attendance
+            </h5>
+            <a href="student-attendance" class="stretched-link"></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Expense Cost Card (converted from plain link) -->
+      <div class="col">
+        <div class="card module-card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">
+              <i class="bi bi-cash-coin text-info"></i> Expense Cost
+            </h5>
+            <a href="expense-cost" class="stretched-link"></a>
+          </div>
+        </div>
+      </div>
+
+  
+      <div class="col">
+        <div class="card module-card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">
+              <i class="bi bi-pencil-square text-primary"></i> Mark Processing
+            </h5>
+            <a href="mark-processing" class="stretched-link"></a>
+          </div>
+        </div>
+      </div>
+
+
+    </div>
+  </div>
+  
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

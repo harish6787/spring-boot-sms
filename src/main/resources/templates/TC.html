@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Transfer Certificate Form</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand"><i class="bi bi-mortarboard-fill"></i> Holy Cross Middle School</a>
+    <div class="ms-auto text-white">
+      <i class="bi bi-calendar-event-fill"></i> Academic Year: <strong>2024 - 2025</strong>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-5">
+  <h3 class="text-center mb-4">🏫 Transfer Certificate - Application</h3>
+
+  <form action="/tcForm" method="post" enctype="multipart/form-data" class="row g-3">
+
+    <div class="col-md-4">
+      <label>TC Number</label>
+      <input type="text" class="form-control" name="tcNumber" required>
+    </div>
+
+    <div class="col-md-4">
+      <label>Admission Number</label>
+      <input type="text" class="form-control" name="admissionNumber" required>
+    </div>
+
+    <div class="col-md-4">
+      <label>Student Name</label>
+      <input type="text" class="form-control" name="studentName" required>
+    </div>
+
+    <div class="col-md-4">
+      <label>Father's Name</label>
+      <input type="text" class="form-control" name="fatherName">
+    </div>
+
+    <div class="col-md-4">
+      <label>Mother's Name</label>
+      <input type="text" class="form-control" name="motherName">
+    </div>
+
+    <div class="col-md-4">
+      <label>Nationality</label>
+      <input type="text" class="form-control" name="nationality">
+    </div>
+
+    <div class="col-md-4">
+      <label>Religion & Caste</label>
+      <input type="text" class="form-control" name="religionCaste">
+    </div>
+
+    <div class="col-md-4">
+      <label>Date of Birth (dd-mm-yyyy)</label>
+      <input type="date" class="form-control" name="dobFigure">
+    </div>
+
+    <div class="col-md-4">
+      <label>Date of Birth (In Words)</label>
+      <input type="text" class="form-control" name="dobWords">
+    </div>
+
+    <div class="col-md-4">
+      <label>Gender</label>
+      <select class="form-select" name="gender">
+        <option value="">-- Select --</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <div class="col-md-4">
+      <label>Aadhaar Number</label>
+      <input type="text" class="form-control" name="aadhaarNumber">
+    </div>
+
+    <div class="col-md-4">
+      <label>Date of Admission</label>
+      <input type="date" class="form-control" name="admissionDate">
+    </div>
+
+    <div class="col-md-4">
+      <label>Class Last Studied</label>
+      <input type="text" class="form-control" name="lastClass">
+    </div>
+
+    <div class="col-md-4">
+      <label>Medium of Instruction</label>
+      <input type="text" class="form-control" name="medium">
+    </div>
+
+    <div class="col-md-4">
+      <label>School/Board Last Attended</label>
+      <input type="text" class="form-control" name="lastSchool">
+    </div>
+
+    <div class="col-md-4">
+      <label>Eligible for Promotion?</label>
+      <select class="form-select" name="promotionEligible">
+        <option value="">-- Select --</option>
+        <option>Yes</option>
+        <option>No</option>
+      </select>
+    </div>
+
+    <div class="col-md-6">
+      <label>Reason for Leaving</label>
+      <input type="text" class="form-control" name="reason">
+    </div>
+
+    <div class="col-md-3">
+      <label>Conduct</label>
+      <select class="form-select" name="conduct">
+        <option value="">-- Select --</option>
+        <option>Excellent</option>
+        <option>Good</option>
+        <option>Fair</option>
+        <option>Poor</option>
+      </select>
+    </div>
+
+    <div class="col-md-3">
+      <label>Date of Issue</label>
+      <input type="date" class="form-control" name="issueDate">
+    </div>
+
+    <div class="col-12">
+      <label>Remarks</label>
+      <textarea class="form-control" name="remarks" rows="2"></textarea>
+    </div>
+
+    <div class="col-md-4">
+      <label>Student Photo</label>
+      <input type="file" class="form-control" name="studentImage" accept="image/*" required>
+    </div>
+
+    <div class="col-12 text-end">
+      <button type="submit" class="btn btn-primary">
+        <i class="bi bi-file-earmark-plus"></i> Generate TC
+      </button>
+      <a href="/Tc_view" class="btn btn-secondary">
+        <i class="bi bi-table"></i> TC List
+      </a>
+      <a href="/main" class="btn btn-info text-white">
+        <i class="bi bi-house"></i> Index
+      </a>
+    </div>
+
+  </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+
+  <!-- <h4 class="mt-5">📝 Issued Transfer Certificates</h4>
+  <table class="table table-bordered table-striped mt-3" id="tcTable">
+    <thead class="table-dark">
+      <tr>
+        <th>Student ID</th>
+        <th>Name</th>
+        <th>Class</th>
+        <th>Reason</th>
+        <th>Date of Issue</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody> -->
+      <!-- Rows will be added here -->
+    <!-- </tbody>
+  </table>
+</div>
+
+<script>
+  $(document).ready(function () {
+    $('#tcForm').on('submit', function (e) {
+      e.preventDefault();
+
+      const data = {
+        studentId: $('#studentId').val(),
+        studentName: $('#studentName').val(),
+        className: $('#className').val(),
+        reason: $('#reason').val(),
+        tcDate: $('#tcDate').val()
+      };
+
+      const newRow = `
+        <tr>
+          <td>${data.studentId}</td>
+          <td>${data.studentName}</td>
+          <td>${data.className}</td>
+          <td>${data.reason}</td>
+          <td>${data.tcDate}</td>
+          <td><button class="btn btn-sm btn-danger deleteBtn">Delete</button></td>
+        </tr>
+      `;
+
+      $('#tcTable tbody').append(newRow);
+      $('#tcForm')[0].reset();
+    });
+
+    $('#tcTable').on('click', '.deleteBtn', function () {
+      $(this).closest('tr').remove();
+    });
+  });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script> -->
+</body>
+</html>

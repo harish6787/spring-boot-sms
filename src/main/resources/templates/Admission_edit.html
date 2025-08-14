@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Admission</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <!-- Navbar Start -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">
+      <i class="bi bi-mortarboard-fill"></i> Holy Cross Middle School
+    </a>
+    <div class="d-flex ms-auto text-white">
+      <span class="me-3">
+        <i class="bi bi-calendar-event-fill"></i> Academic Year: <strong>2024 - 2025</strong>
+      </span>
+    </div>
+  </div>
+</nav>
+<!-- Navbar End -->
+
+<div class="container my-5">
+    <h2 class="mb-4">Update Admission Details</h2>
+
+    <form action="/admission_update" method="post" class="border p-4 bg-white shadow-sm rounded">
+        <input type="hidden" name="id" th:value="${data.id}">
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label for="fullName" class="form-label">Full Name</label>
+                <input type="text" class="form-control" id="fullName" name="fullName" th:value="${data.fullName}">
+            </div>
+
+
+             <div class="row g-3">
+            <label class="form-label">Update Student Photo (Optional)</label>
+            <input type="file" name="studentImage" class="form-control">
+            <div class="mt-2">
+                <img th:src="@{/admission/image/{id}(id=${data.id})}" width="100" height="100" class="img-thumbnail" />
+                 <!-- <img th:src="@{/image/{id}(id=${data.id})}" width="70" height="70" class="img-thumbnail" /> -->
+            </div>
+
+            <div class="col-md-3">
+                <label for="dateOfBirth" class="form-label">Date of Birth</label>
+                <input type="date" class="form-control" id="dateOfBirth" name="dateOfBirth" th:value="${data.dateOfBirth}">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Gender</label>
+                <select class="form-select" name="gender" th:value="${data.gender}">
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Other</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Blood Group</label>
+                <input type="text" class="form-control" name="bloodGroup" th:value="${data.bloodGroup}">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Aadhaar Number</label>
+                <input type="text" class="form-control" name="aadhaarNumber" th:value="${data.aadhaarNumber}">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Mobile Number</label>
+                <input type="text" class="form-control" name="mobileNumber" th:value="${data.mobileNumber}">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Alternate Number</label>
+                <input type="text" class="form-control" name="alternateNumber" th:value="${data.alternateNumber}">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" name="email" th:value="${data.email}">
+            </div>
+              <div class="col-md-6">
+                <label class="form-label">Adderss</label>
+                <textarea name="address" class="form-control" th:value="${data.address}"></textarea>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">City</label>
+                <input type="text" class="form-control" name="city" th:value="${data.city}">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">State</label>
+                <input type="text" class="form-control" name="state" th:value="${data.state}">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Pincode</label>
+                <input type="text" class="form-control" name="pincode" th:value="${data.pincode}">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Father Name</label>
+                <input type="text" class="form-control" name="fatherName" th:value="${data.fatherName}">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Mother name</label>
+                <input type="text" class="form-control" name="motherName" th:value="${data.motherName}">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Father Occupation</label>
+                <input type="text" class="form-control" name="fatherOccupation" th:value="${data.fatherOccupation}">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Mother Occupation</label>
+                <input type="text" class="form-control" name="motherOccupation" th:value="${data.motherOccupation}">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Parent Contact</label>
+                <input type="text" class="form-control" name="parentContact" th:value="${data.parentContact}">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Parent Email</label>
+                <input type="email" class="form-control" name="parentEmail" th:value="${data.parentEmail}">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Admission Class</label>
+                <input type="text" class="form-control" name="admissionClass" th:value="${data.admissionClass}">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Previous School</label>
+                <input type="text" class="form-control" name="previousSchool" th:value="${data.previousSchool}">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Board</label>
+                <input type="text" class="form-control" name="board" th:value="${data.board}">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Percentage</label>
+                <input type="text" class="form-control" name="percentage" th:value="${data.percentage}">
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label">Tc number</label>
+                 <input type="text" class="form-control" name="tcNumber" th:value="${data.tcNumber}">
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label">Emergency Name</label>
+                <input type="text" class="form-control" name="emergencyName" th:value="${data.emergencyName}">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Emergency Relation</label>
+                <input type="text" class="form-control" name="emergencyRelation" th:value="${data.emergencyRelation}">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Emergency Contact</label>
+                <input type="text" class="form-control" name="emergencyContact" th:value="${data.emergencyContact}">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Medical Condition</label>
+                <input type="text" class="form-control" name="medicalCondition" th:value="${data.medicalCondition}">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Transport</label>
+                <input type="text" class="form-control" name="transportMode" th:value="${data.transportMode}">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Pickup</label>
+                <input type="text" class="form-control" name="pickupPoint" th:value="${data.pickupPoint}">
+            </div>
+        </div>
+
+        <div class="mt-4 text-center">
+            <button type="submit" class="btn btn-primary px-5">Update</button>
+            <a href="/admissionForm" class="btn btn-secondary px-5">Admission detail</a>
+            <a href="/main" class="btn btn-success px-5">Index</a>
+        </div>
+    </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
