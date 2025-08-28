@@ -28,6 +28,7 @@ public class Admission_controller {
         return "Admission";
     }
 
+    
 @PostMapping("/admissiondata")
 public String admissionform(@ModelAttribute Admission admission,
                              @RequestParam("image") MultipartFile image,
