@@ -83,10 +83,10 @@
                         <td th:text="${find.total}">Total</td>
                         <td th:text="${find.grade}">Grade</td>
                         <td>
-                            <a th:href="@{'/edi_mark?pass=' + ${find.id}}" class="btn btn-sm btn-warning me-1" title="Edit">
+                            <a th:href="@{'/edi_mark?pass=' + ${find.id}}" class="btn btn-sm btn-outline-warning me-1" title="Edit">
                                 <i class="bi bi-pencil"></i> Edit
                             </a>
-                            <a th:href="@{'/delete?remove=' + ${find.id}}" class="btn btn-sm btn-danger" title="Delete">
+                            <a th:href="@{'/delete?remove=' + ${find.id}}" class="btn btn-sm btn-outline-danger" title="Delete">
                                 <i class="bi bi-trash"></i> Delete
                             </a>
                         </td>
@@ -108,8 +108,8 @@
             </div>
 
             <!-- Navigation Buttons -->
-            <a href="/mark-processing" class="btn btn-secondary mt-3">Entry page</a>
-            <a href="/main" class="btn btn-secondary mt-3">Index</a>
+            <a href="/mark-processing" class="btn btn-outline-secondary mt-3">Entry page</a>
+            <a href="/main" class="btn btn-outline-secondary mt-3">Index</a>
 
        
        <nav class="mt-4" aria-label="Page navigation example">

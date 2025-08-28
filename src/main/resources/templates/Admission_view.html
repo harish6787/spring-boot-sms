@@ -140,12 +140,12 @@
                <img th:src="@{/admission/image/{id}(id=${find.id})}" width="70" height="70" class="img-thumbnail" />
 
               <td>
-                <a th:href="@{'/Admission_edi?pass=' + ${find.id}}" class="btn btn-sm btn-primary me-1">
+                <a th:href="@{'/Admission_edi?pass=' + ${find.id}}" class="btn btn-sm btn-outline-warning me-1">
                   <i class="bi bi-pencil-square"></i> Edit</a>
-                <a th:href="@{'/Admission_del?remove=' + ${find.id}}" class="btn btn-sm btn-danger">
+                <a th:href="@{'/Admission_del?remove=' + ${find.id}}" class="btn btn-sm btn-outline-danger">
                   <i class="bi bi-trash"></i> Delete</a>
               </td>
-              <td><a th:href="@{'/admission/view/' + ${find.id}}" class="btn btn-sm btn-info me-1">
+              <td><a th:href="@{'/admission/view/' + ${find.id}}" class="btn btn-sm btn-outline-info me-1">
                   <i class="bi bi-eye-fill"></i> View
                   </a>
               </td>
@@ -180,7 +180,7 @@
       <!-- Action Buttons -->
       <a href="/admission" class="btn btn-success mt-3">
         <i class="bi bi-person-plus-fill"></i> Go to Admission Form</a>
-      <a href="/main" class="btn btn-secondary mt-3">
+      <a href="/main" class="btn btn-outline-secondary mt-3">
         <i class="bi bi-house-door-fill"></i> Index</a>
     </main>
   </div>
